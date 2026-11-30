@@ -17,12 +17,12 @@ window.PESHORJA = {
     emri: "KalibrA",
     pershkrimi: "Platformë per modelime socio-ekonomike dhe shkencore.",
     qyteti: "Tiranë/Tirana",
-    titulli: "Ndërtojmë qartësi përmes matjeve dhe modelimit.",
+    titulli: "Matje-Modelim-Qartësi.",
     titulliTheksuar: "SocioLab&Quantis",
     hyrja: "Analizojmë : Socio-ekonomi&Vendimmarrje&Shkencë.",
     email: "metrics.and.models@proton.me",
-    telefoni: "",          // p.sh. "+355 69 123 4567"; bosh = nuk shfaqet
-    autori: "Admin",            // emri yt; shfaqet në fund të faqes
+    telefoni: "",          //  
+    autori: "Admin",            //  
     afatiPergjigjes: "Sa më shpejt"   // "Do t'ju përgjigjemi brenda ..."
   },
 
