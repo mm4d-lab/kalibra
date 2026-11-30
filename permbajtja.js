@@ -92,13 +92,13 @@ window.PESHORJA = {
         titulli: "Modeli 1: Vlerësimi i integruar",
         pershkrimi: "Jepni gjykimin tuaj në formularin e sotëm. Përgjigjet mblidhen direkt në Google Forms.",
         butoniTekst: "Plotëso Google Form",
-        googleFormUrl: "https://forms.gle"
+        googleFormUrl: "https://forms.gle/bhA4yUcjES714Ckb9"
       },
       {
         titulli: "Modeli 2: Vlerësimi me shumë kritere (AHP)",
         pershkrimi: "Krahasoni rëndësinë relative të parametrave kryesorë për vendimmarrje.",
         butoniTekst: "Plotëso Google Form",
-        googleFormUrl: "https://forms.gle"
+        googleFormUrl: "https://forms.gle/VJi8zC9nawP6hbdW9"
       },
       {
         titulli: "Modeli 3: Parashikimi dhe analiza e riskut",
