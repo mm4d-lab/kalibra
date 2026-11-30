@@ -73,14 +73,14 @@ window.PESHORJA = {
 /* ---------------------------------------------------------------
      3B. MODELI I DITËS (Lidhje direkte me Google Form)
      --------------------------------------------------------------- */
- 
-   modeliIDites: {
+  modeliIDites: {
     aktiv: true,
     titulli: "Modeli i Ditës: Vlerësimi i i integruar",
     pershkrimi: "Jepni gjykimin tuaj në formularin e sotëm. Përgjigjet mblidhen direkt në Google Forms.",
     butoniTekst: "Plotëso Google Form",
     googleFormUrl: "https://forms.gle/bhA4yUcjES714Ckb9"
   },
+
   /* ---------------------------------------------------------------
      4. MODELET DHE GJETJET
      Çdo model ka butonin "Përgjigje për modelin". Ata me neFokus: true
