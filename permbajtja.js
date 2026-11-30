@@ -73,12 +73,40 @@ window.PESHORJA = {
 /* ---------------------------------------------------------------
      3B. MODELI I DITËS (Lidhje direkte me Google Form)
      --------------------------------------------------------------- */
-  modeliIDites: {
+ /*
+   modeliIDites: {
     aktiv: true,
     titulli: "Modeli i Ditës: Vlerësimi i i integruar",
     pershkrimi: "Jepni gjykimin tuaj në formularin e sotëm. Përgjigjet mblidhen direkt në Google Forms.",
     butoniTekst: "Plotëso Google Form",
     googleFormUrl: "https://forms.gle/bhA4yUcjES714Ckb9"
+  },*/
+   /* ---------------------------------------------------------------
+     3B. MODELI I DITËS (3 modele me lidhje direkte në Google Forms)
+     --------------------------------------------------------------- */
+  modeliIDites: {
+    aktiv: true,
+    titulliSeksionit: "Modelet e Ditës",
+    lista: [
+      {
+        titulli: "Modeli 1: Vlerësimi i integruar",
+        pershkrimi: "Jepni gjykimin tuaj në formularin e sotëm. Përgjigjet mblidhen direkt në Google Forms.",
+        butoniTekst: "Plotëso Google Form",
+        googleFormUrl: "https://forms.gle"
+      },
+      {
+        titulli: "Modeli 2: Vlerësimi me shumë kritere (AHP)",
+        pershkrimi: "Krahasoni rëndësinë relative të parametrave kryesorë për vendimmarrje.",
+        butoniTekst: "Plotëso Google Form",
+        googleFormUrl: "https://forms.gle"
+      },
+      {
+        titulli: "Modeli 3: Parashikimi dhe analiza e riskut",
+        pershkrimi: "Vlerësoni skenarët e pritshëm dhe koeficientët e pasigurisë.",
+        butoniTekst: "Plotëso Google Form",
+        googleFormUrl: "https://forms.gle"
+      }
+    ]
   },
 
   /* ---------------------------------------------------------------
