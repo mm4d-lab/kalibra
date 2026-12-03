@@ -2336,7 +2336,7 @@ if (dritarjaWrap) {
     var adminWrap = $("#admin-thenie-wrap");
     if (!adminWrap) {
       adminWrap = h("div", { id: "admin-thenie-wrap", style: { marginTop: "10px" } });
-      var btnHap = h("button", { class: "btn btn-ghost btn-sm", type: "button" }, ikona("i-plus"), "Shkruaj shënim (Admin)");
+      var btnHap = h("button", { class: "btn btn-ghost btn-sm", type: "button" }, ikona("i-plus"), "Shkruja shënimin nese je regjistruar me privilegjin 'Opinionist'");
       var panel = h("form", { class: "card form", hidden: true, style: { marginTop: "14px", maxWidth: "600px" } });
       var inpPass = h("input", { type: "password", placeholder: "Fjalëkalimi (p.sh. KalibraAdmin2026!)", value: sessionStorageGet("adminPass") || "" });
       var inpKat = h("input", { type: "text", placeholder: "Kategoria (p.sh. Shënim, Citat, Vëzhgim)", value: "Shënim" });
