@@ -592,6 +592,7 @@ dialog.modal::backdrop { background: var(--scrim); }
       <a href="#llogaritesi">Llogaritësi</a>
       <a href="#sherbimet">Shërbimet</a>
       <a href="#referencat">Referencat</a>
+      <a href="#theniet">Shënime</a>
     </nav>
     <a class="btn btn-primary btn-sm" href="#kerkesa">Kërko analizë</a>
   </div>
@@ -768,6 +769,18 @@ dialog.modal::backdrop { background: var(--scrim); }
       </div>
       <div class="filters" id="filtrat-referencave" role="group" aria-label="Filtro sipas temës"></div>
       <div class="refs" id="lista-referencave"></div>
+    </div>
+  </section>
+
+  <!-- SHËNIME DHE THËNIE -->
+  <section class="section" id="theniet" aria-labelledby="h-theniet">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Shënime</p>
+        <h2 id="h-theniet">Shënime dhe Thënie</h2>
+        <p id="theniet-hyrja"></p>
+      </div>
+      <div class="findings" id="lista-thenieve"></div>
     </div>
   </section>
 
@@ -2308,18 +2321,143 @@ if (dritarjaWrap) {
   sigurt(vizatoSherbimet, "sherbimet");
   sigurt(vizatoReklamat, "reklamat");
   sigurt(vizatoReferencat, "referencat");
+  
+    
+  var thenietLive = null;
+  function vizatoTheniet() {
+    var T = P.theniet;
+    var sec = $("#theniet");
+    if (!T || !T.aktiv || !sec) return;
+    sec.hidden = false;
+    if (T.titulli) $("#h-theniet").textContent = T.titulli;
+    $("#theniet-hyrja").textContent = T.pershkrimi || "";
+
+    var head = sec.querySelector(".sec-head");
+    var adminWrap = $("#admin-thenie-wrap");
+    if (!adminWrap) {
+      adminWrap = h("div", { id: "admin-thenie-wrap", style: { marginTop: "10px" } });
+      var btnHap = h("button", { class: "btn btn-ghost btn-sm", type: "button" }, ikona("i-plus"), "Shkruaj shënim (Admin)");
+      var panel = h("form", { class: "card form", hidden: true, style: { marginTop: "14px", maxWidth: "600px" } });
+      var inpPass = h("input", { type: "password", placeholder: "Fjalëkalimi (p.sh. KalibraAdmin2026!)", value: sessionStorageGet("adminPass") || "" });
+      var inpKat = h("input", { type: "text", placeholder: "Kategoria (p.sh. Shënim, Citat, Vëzhgim)", value: "Shënim" });
+      var inpTxt = h("textarea", { placeholder: "Shkruani thënien, citatin ose vëzhgimin tuaj...", style: { minHeight: "96px" } });
+      var btnPub = h("button", { class: "btn btn-primary btn-sm", type: "submit" }, "Publiko në faqe");
+
+      btnHap.addEventListener("click", function () {
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) inpTxt.focus();
+      });
+
+      panel.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!inpTxt.value.trim()) { njofto("Shkruani tekstin e thënies."); return; }
+        if (!inpPass.value) { njofto("Vendosni fjalëkalimin."); inpPass.focus(); return; }
+        sessionStorageSet("adminPass", inpPass.value);
+        btnPub.disabled = true; btnPub.textContent = "Duke publikuar…";
+        thirrServerin("shtoThenie", { fjalekalimi: inpPass.value, kategoria: inpKat.value, teksti: inpTxt.value })
+          .then(function (j) {
+            thenietLive = j.theniet || [];
+            inpTxt.value = "";
+            panel.hidden = true;
+            vizatoTheniet();
+            njofto("Thënia u publikua në faqe.");
+          })
+          .catch(function (err) { njofto(err.message || "Gabim gjatë publikimit."); })
+          .then(function () { btnPub.disabled = false; btnPub.textContent = "Publiko në faqe"; });
+      });
+
+      panel.append(
+        h("div", { class: "two" },
+          h("div", { class: "field" }, h("label", { text: "Fjalëkalimi" }), inpPass),
+          h("div", { class: "field" }, h("label", { text: "Kategoria" }), inpKat)),
+        h("div", { class: "field" }, h("label", { text: "Teksti" }), inpTxt),
+        h("div", { class: "actions" }, btnPub)
+      );
+      adminWrap.append(btnHap, panel);
+      head.append(adminWrap);
+    }
+
+    var lista = (thenietLive && thenietLive.length) ? thenietLive : (T.shembuj || []);
+    var reago = ruaj.lexo("reagimeThenie", {}) || {};
+    var adminPass = sessionStorageGet("adminPass");
+    var el = $("#lista-thenieve");
+
+    el.replaceChildren.apply(el, lista.map(function (s) {
+      var st = reago[s.id] || 0;
+      function emriGjendjes(v) { return v === 1 ? "like" : v === -1 ? "dislike" : ""; }
+
+      function klikReagim(vlera) {
+        var eRe = st === vlera ? 0 : vlera;
+        var mePareStr = emriGjendjes(st);
+        var eReStr = emriGjendjes(eRe);
+
+        reago[s.id] = eRe;
+        ruaj.shkruaj("reagimeThenie", reago);
+        if (st === 1) s.likes = Math.max(0, (+s.likes || 0) - 1);
+        if (st === -1) s.dislikes = Math.max(0, (+s.dislikes || 0) - 1);
+        if (eRe === 1) s.likes = (+s.likes || 0) + 1;
+        if (eRe === -1) s.dislikes = (+s.dislikes || 0) + 1;
+        vizatoTheniet();
+
+        if (LIVE && thenietLive) {
+          thirrServerin("reagoThenie", { id: s.id, mePare: mePareStr, eRe: eReStr })
+            .then(function (j) {
+              if (typeof j.likes === "number") s.likes = j.likes;
+              if (typeof j.dislikes === "number") s.dislikes = j.dislikes;
+              vizatoTheniet();
+            });
+        }
+      }
+
+      var bLike = h("button", { class: "like", type: "button", "aria-pressed": st === 1 ? "true" : "false",
+        onclick: function () { klikReagim(1); } }, "👍 ", h("span", { text: num(+s.likes || 0) }));
+      var bDislike = h("button", { class: "like", type: "button", "aria-pressed": st === -1 ? "true" : "false",
+        onclick: function () { klikReagim(-1); } }, "👎 ", h("span", { text: num(+s.dislikes || 0) }));
+
+      var bFshi = (adminPass && thenietLive) ? h("button", { class: "btn btn-quiet btn-sm", type: "button",
+        onclick: function () {
+          if (!confirm("Ta fshij këtë shënim?")) return;
+          thirrServerin("fshiThenie", { fjalekalimi: adminPass, id: s.id })
+            .then(function () {
+              thenietLive = thenietLive.filter(function (x) { return x.id !== s.id; });
+              vizatoTheniet();
+              njofto("Shënimi u fshi.");
+            })
+            .catch(function (err) { njofto(err.message || "Nuk u fshi."); });
+        } }, "Fshi") : null;
+
+      return h("article", { class: "card finding" },
+        h("div", { class: "meta" },
+          s.kategoria ? h("span", { class: "chip chip-accent", text: s.kategoria }) : null,
+          s.data ? h("time", { datetime: s.data, text: dataGjate(s.data) }) : null),
+        h("p", { style: { fontSize: "var(--t-md)", lineHeight: "1.45" }, text: s.teksti }),
+        h("div", { class: "card-foot" },
+          h("div", { class: "actions" }, bLike, bDislike),
+          bFshi));
+    }));
+  }
+  sigurt(vizatoTheniet, "theniet");
+
+  sigurt(vizatoAbonimin, "abonimi");
+
+   
   sigurt(vizatoAbonimin, "abonimi");
   sigurt(vizatoFundin, "fundi");
   sigurt(rruga, "rruga");
 
-  if (LIVE) {
+   if (LIVE) {
     merrStatistikat().then(function (j) {
       statServer = j;
       pelqimetServer = j.pelqimet || {};
+      if (j.theniet && j.theniet.length) {
+        thenietLive = j.theniet;
+        vizatoTheniet();
+      }
       vizatoVotimin();
       rifreskoPelqimet();
     }).catch(function () { njofto("Numrat e votave nuk u ngarkuan. Rifreskoni faqen pas pak."); });
   }
+
 
   // Rivizato grafikët kur ndryshon tema (e çelët/e errët) ose kur ngarkohen fontet
   if (window.matchMedia) {
