@@ -462,8 +462,8 @@ window.PESHORJA = {
      --------------------------------------------------------------- */
   theniet: {
     aktiv: true,
-    titulli: "Shënime dhe Thënie",
-    pershkrimi: "Vëzhgime të shkurtra, citate dhe komente mbi shkencën, matjet dhe vendimmarrjen.",
+    titulli: "Shënime dhe Ekstrakte nga postimet",
+    pershkrimi: "Vëzhgime të shkurtra, dhe komente mbi çeshtjet e perdithmerisë.",
     shembuj: [
       {
         id: "sh-1",
