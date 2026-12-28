@@ -75,10 +75,10 @@ window.PESHORJA = {
      --------------------------------------------------------------- */
   modeliIDites: {
     aktiv: true,
-    titulli: "Modeli i Ditës: Vlerësimi i i integruar",
-    pershkrimi: "Jepni gjykimin tuaj në formularin e sotëm. Përgjigjet mblidhen direkt në Google Forms.",
+    titulli: "Modeli studimor: Vlerësimi i integruar per kakistokracine",
+    pershkrimi: "Statistikat dhe barometrat nuk vlejne per sisteme komplekse-duhet Modelimi.",
     butoniTekst: "Plotëso Google Form",
-    googleFormUrl: "https://forms.gle/bhA4yUcjES714Ckb9"
+    googleFormUrl: "https://forms.gle/ve849CfbZVMc8ttV9"
   },
 
   /* ---------------------------------------------------------------
